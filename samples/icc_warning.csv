@@ -1,0 +1,2 @@
+policy_id,occupancy,primary_residence,gfip,icc_eligible,total_units,probation,building_premium,contents_premium,icc_premium,mitigation_discount,crs_discount,full_risk_premium,cap_discount,discounted_premium,reserve_fund,hfiaa,fpf,probation_surcharge,total_payment
+W-001,single_family,yes,no,yes,1,no,100,0,75,0,0,175,0,175,32,25,47,0,279
