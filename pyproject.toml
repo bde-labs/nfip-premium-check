@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nfip-premium-check"
+version = "0.1.0"
+description = "Check flood insurance premium arithmetic in synthetic declarations."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+keywords = ["flood", "insurance", "nfip", "validation", "cli"]
+classifiers = ["Programming Language :: Python :: 3", "License :: OSI Approved :: MIT License", "Topic :: Software Development :: Quality Assurance"]
+dependencies = []
+
+[project.scripts]
+nfip-premium-check = "nfip_premium_check.cli:main_cli"
+
+[project.urls]
+Homepage = "https://github.com/bde-labs/nfip-premium-check"
+Repository = "https://github.com/bde-labs/nfip-premium-check"
+Issues = "https://github.com/bde-labs/nfip-premium-check/issues"
+
+[tool.setuptools.packages.find]
+include = ["nfip_premium_check*"]

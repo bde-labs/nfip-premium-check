@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+set -u
+cd "$(dirname "$0")" || exit 1
+export PYTHONDONTWRITEBYTECODE=1
+fail=0
+python3 -B -m unittest discover -s tests -t . || fail=1
+for f in clean icc_warning problems bad_column bad_amount; do
+  python3 -B -m nfip_premium_check samples/$f.csv >/dev/null 2>&1
+  code=$?
+  case $f in
+    clean|icc_warning) exp=0 ;;
+    problems) exp=1 ;;
+    *) exp=2 ;;
+  esac
+  [ "$code" -eq "$exp" ] || { echo "expected exit $exp for samples/$f.csv, got $code"; fail=1; }
+done
+python3 -B -m nfip_premium_check --bogus >/dev/null 2>&1
+[ $? -eq 2 ] || { echo "expected exit 2 for --bogus"; fail=1; }
+if [ $fail -eq 0 ]; then echo "check: ok"; else echo "check: FAILED"; fi
+exit $fail
